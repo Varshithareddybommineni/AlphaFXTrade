@@ -1,0 +1,141 @@
+/* Page container */
+.table-container {
+  background: #ffffff;
+  min-height: 100vh;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.08);
+  max-width: 1100px;
+  margin: 20px auto;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  overflow-x: auto;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Title */
+.table-container h2 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 25px;
+  color: #222;
+  text-align: center;
+  border-bottom: 3px solid #007bff;
+  display: inline-block;
+  padding-bottom: 6px;
+  letter-spacing: 1px;
+}
+
+/* Table styling */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* Table header */
+thead {
+  background: #007bff;
+  color: #fff;
+  text-align: left;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+th {
+  padding: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid #0056b3;
+  text-transform: uppercase;
+}
+
+/* Table rows */
+tbody tr {
+  background: #f9f9f9;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+tbody tr:nth-child(even) {
+  background: #f1f3f5;
+}
+
+tbody tr:hover {
+  background: #e9f3ff;
+  transform: scale(1.01);
+}
+
+/* Table cells */
+td {
+  padding: 12px 14px;
+  font-size: 15px;
+  color: #333;
+  border-bottom: 1px solid #ddd;
+  vertical-align: middle;
+}
+
+/* Highlight numeric values */
+td:nth-child(3), /* CurrentCash */
+td:nth-child(4), /* OverallShares */
+td:nth-child(6)  /* AvailableBalance */ {
+  font-weight: 600;
+  color: #222;
+}
+
+/* Name column special styling */
+td:nth-child(2) {
+  font-weight: 700;
+  color: #2c3e50;
+  font-size: 16px;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+td:nth-child(2)::before {
+  content: "👤 ";
+  color: #007bff;
+  font-size: 14px;
+}
+
+td:nth-child(2):hover {
+  color: #007bff;
+  cursor: pointer;
+  text-shadow: 0 0 6px rgba(0, 123, 255, 0.5);
+}
+
+/* Links inside table */
+.stock-link {
+  color: #007bff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.stock-link:hover {
+  color: #0056b3;
+  text-decoration: underline;
+}
+
+/* Responsive scroll */
+@media screen and (max-width: 768px) {
+  .table-container {
+    padding: 15px;
+  }
+
+  table {
+    font-size: 14px;
+  }
+
+  th,
+  td {
+    padding: 10px;
+  }
+}
